@@ -1,0 +1,20 @@
+name: linux-webkit
+on: [push]
+permissions: { contents: read }
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm i --no-audit --no-fund && npm i --no-audit --no-fund playwright && npx playwright install --with-deps webkit
+      - run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null
+      - run: deneme/hazirla.sh 25
+      - run: node deneme/webkit.mjs "$PWD/deneme.mov"
+      - if: always()
+        run: deneme/ozet.sh; grep -E "TANI|rror" sunucu.log | cut -c1-600
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: webkit, path: cikti }
