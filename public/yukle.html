@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#13a3be">
+<meta name="format-detection" content="telephone=no">
+<title>Videoyu havuza at</title>
+<meta name="description" content="Videonu seç, orijinal kalitesiyle bana ulaşsın.">
+<meta property="og:title" content="Videoyu havuza at">
+<meta property="og:description" content="Videonu seç, orijinal kalitesiyle bana ulaşsın.">
+<link rel="icon" href="/varlik/ikon.svg">
+<link rel="preload" href="/varlik/b-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/varlik/havuz.css">
+<script type="module" src="/varlik/yukle.js"></script>
+</head>
+<body data-hal="bos">
+<canvas id="su" aria-hidden="true"></canvas>
+<main>
+  <h1 class="gizli">Videoyu havuza at</h1>
+  <div id="zemin" aria-hidden="true">AT GELSİN</div>
+  <ul id="kulvarlar" aria-label="Videolar"></ul>
+  <section id="guverte">
+    <button id="tahta" type="button">
+      <span class="tahta-ic"><span id="tahta-yazi">Video seç</span></span>
+    </button>
+    <div class="kenar" aria-hidden="true"><b>10 GB</b></div>
+    <p id="not">Videon bana orijinal kalitesiyle ulaşır. Birden çok seçebilirsin, her biri 10&nbsp;GB’a kadar.</p>
+  </section>
+  <p id="duyuru" class="gizli" role="status"></p>
+  <input id="dosya" type="file" accept="video/*,.mov,.mp4,.m4v,.3gp,.mkv,.webm,.avi,.mts,.m2ts" multiple hidden>
+</main>
+<dialog id="havlu" aria-labelledby="havlu-baslik">
+  <h2 id="havlu-baslik">iPhone videoyu küçültmesin</h2>
+  <p>Fotoğraflar’dan seçince iPhone videoyu yeniden sıkıştırabiliyor. Aslını atmak için:</p>
+  <ol>
+    <li>Fotoğraflar’da videoyu aç, <b>Paylaş</b> ve <b>Dosyalar’a Kaydet</b>’e dokun.</li>
+    <li>Buraya dön, düğmeye bas, açılan menüde Fotoğraf Arşivi yerine <b>Dosya</b> seçeneğine dokun.</li>
+  </ol>
+  <button id="havlu-tamam" type="button">Tamam, seçelim</button>
+  <p class="kucuk">Uğraşmak istemezsen Fotoğraflar’dan da seçebilirsin, o da gelir.</p>
+</dialog>
+<noscript><p class="js-yok">Bu sayfa için tarayıcında JavaScript açık olmalı.</p></noscript>
+</body>
+</html>

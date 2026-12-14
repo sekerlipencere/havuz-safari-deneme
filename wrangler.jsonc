@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "havuz-deneme",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "r2_buckets": [{ "binding": "KOVA", "bucket_name": "deneme" }],
+  // Gizli değerler: DAVET_KODU, KASA_KODU, IMZA_ANAHTARI (wrangler secret)
+  "vars": { "DOSYA_SINIRI_GB": "10", "TOPLAM_SINIR_GB": "40" }
+}
