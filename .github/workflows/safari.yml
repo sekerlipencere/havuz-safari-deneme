@@ -3,29 +3,12 @@ on: [push, workflow_dispatch]
 concurrency: { group: safari, cancel-in-progress: true }
 permissions: { contents: read }
 jobs:
-  webkit:
-    runs-on: macos-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 24 }
-      - run: npm i --no-audit --no-fund && npm i --no-audit --no-fund playwright && npx playwright install webkit
-      - run: brew install ffmpeg >/dev/null 2>&1; ffmpeg -version | head -1
-      - run: deneme/hazirla.sh 45
-      - run: node deneme/webkit.mjs "$PWD/deneme.mov"
-      - if: always()
-        run: deneme/ozet.sh; grep -E "TANI|rror" sunucu.log | cut -c1-600
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: webkit, path: cikti }
-
   simulator:
-    runs-on: macos-latest
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 55
     strategy:
       fail-fast: false
-      matrix: { yol: [foto, dosya] }
+      matrix: { mac: [macos-15-intel, macos-15], yol: [foto, dosya] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -63,4 +46,4 @@ jobs:
         run: deneme/ozet.sh; grep -E "TANI|rror" sunucu.log | cut -c1-600; tail -5 appium.log || true
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: "sim-${{ matrix.yol }}", path: cikti }
+        with: { name: "sim-${{ matrix.yol }}-${{ matrix.mac }}", path: cikti }
